@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARTORA | One Platform. Every Need.</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">CART<span>ORA</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#food">Food</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="login-btn" onclick="openAuth('login')">Login</button>
+            <button class="cart-btn" onclick="toggleCart()">
+                Cart <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">WELCOME TO CARTORA</p>
+                <h1>One Platform.<br><span>Every Need.</span></h1>
+                <p class="hero-description">
+                    Shop your favourite products and order delicious food
+                    from one simple and convenient platform.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#shop" class="primary-btn">Explore Shopping</a>
+                    <a href="#food" class="secondary-btn">Order Food</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>Easy</h3>
+                        <p>Shopping</p>
+                    </div>
+                    <div>
+                        <h3>Quick</h3>
+                        <p>Ordering</p>
+                    </div>
+                    <div>
+                        <h3>One</h3>
+                        <p>Platform</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-circle circle-one"></div>
+                <div class="hero-circle circle-two"></div>
+                <div class="hero-card">
+                    <span class="hero-card-icon">✦</span>
+                    <p>Everything you need</p>
+                    <h2>All in one place.</h2>
+                    <span class="hero-card-tag">CARTORA EXPERIENCE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories section-container">
+            <div class="section-heading">
+                <p class="eyebrow">EXPLORE CARTORA</p>
+                <h2>What are you looking for?</h2>
+            </div>
+
+            <div class="category-grid">
+                <a href="#shop" class="category-card">
+                    <span>🛍️</span>
+                    <h3>Shopping</h3>
+                    <p>Explore everyday products</p>
+                </a>
+
+                <a href="#food" class="category-card">
+                    <span>🍕</span>
+                    <h3>Food</h3>
+                    <p>Discover delicious meals</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- SHOP -->
+        <section class="products-section section-container" id="shop">
+            <div class="section-heading">
+                <p class="eyebrow">OUR COLLECTION</p>
+                <h2>Featured Products</h2>
+                <p>Discover products selected for your everyday needs.</p>
+            </div>
+
+            <div class="product-grid" id="product-list"></div>
+        </section>
+
+        <!-- FOOD -->
+        <section class="products-section food-section" id="food">
+            <div class="section-container">
+                <div class="section-heading">
+                    <p class="eyebrow">FRESH & DELICIOUS</p>
+                    <h2>Food You’ll Love</h2>
+                    <p>Explore tasty favourites in one place.</p>
+                </div>
+
+                <div class="product-grid" id="food-list"></div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section section-container" id="about">
+            <div class="about-content">
+                <p class="eyebrow">ABOUT CARTORA</p>
+                <h2>A smarter way to shop and order.</h2>
+                <p>
+                    CARTORA brings shopping and food ordering together
+                    in one convenient online platform. Our goal is to
+                    make everyday browsing and ordering simple and easy.
+                </p>
+                <a href="#shop" class="primary-btn">Start Exploring</a>
+            </div>
+
+            <div class="about-highlight">
+                <div class="highlight-icon">C</div>
+                <h3>One Platform.</h3>
+                <h3 class="purple-text">Every Need.</h3>
+                <p>Your everyday essentials, together.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#home" class="logo">CART<span>ORA</span></a>
+        <p>One Platform. Every Need.</p>
+        <p class="copyright">© 2026 CARTORA. All rights reserved.</p>
+    </footer>
+
+    <!-- CART OVERLAY -->
+    <div class="overlay" id="cart-overlay" onclick="closeCartOutside(event)">
+        <div class="cart-panel" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <div>
+                    <p class="eyebrow">YOUR SELECTION</p>
+                    <h2>Your Cart</h2>
+                </div>
+                <button class="close-btn" onclick="toggleCart()">×</button>
+            </div>
+
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <strong id="cart-total">₹0</strong>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN / SIGNUP OVERLAY -->
+    <div class="overlay auth-overlay" id="auth-overlay">
+        <div class="auth-panel">
+            <button class="close-btn auth-close" onclick="closeAuth()">×</button>
+
+            <p class="eyebrow">WELCOME TO CARTORA</p>
+            <h2 id="auth-title">Login</h2>
+            <p id="auth-description">Access your CARTORA experience.</p>
+
+            <form id="auth-form" onsubmit="handleAuth(event)">
+                <label for="auth-name" id="name-label" class="hidden">Full Name</label>
+                <input type="text" id="auth-name" placeholder="Full Name" class="hidden">
+
+                <label for="auth-email">Email Address</label>
+                <input type="email" id="auth-email" placeholder="Enter your email" required>
+
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password"
+                       placeholder="Enter your password" required minlength="6">
+
+                <button type="submit" class="checkout-btn" id="auth-submit">
+                    Login
+                </button>
+            </form>
+
+            <p class="auth-switch" id="auth-switch">
+                Don't have an account?
+                <button onclick="openAuth('signup')">Sign up</button>
+            </p>
+
+            <p class="auth-message" id="auth-message"></p>
+            <p class="demo-note">
+                Demo interface only. Real account authentication is not connected.
+            </p>
+        </div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="chatbot">
+        <div class="chat-box" id="chat-box">
+            <div class="chat-header">
+                <div>
+                    <strong>CARTORA Assistant</strong>
+                    <p>How can I help you?</p>
+                </div>
+                <button onclick="toggleChat()">×</button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="bot-message">
+                    Hello! Welcome to CARTORA. Ask me about shopping, food or your cart.
+                </div>
+            </div>
+
+            <form class="chat-input-area" onsubmit="sendMessage(event)">
+                <input type="text" id="chat-input"
+                       placeholder="Type your message..." autocomplete="off" required>
+                <button type="submit">➤</button>
+            </form>
+        </div>
+
+        <button class="chat-toggle" onclick="toggleChat()">✦</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
